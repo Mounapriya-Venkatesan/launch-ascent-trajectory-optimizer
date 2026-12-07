@@ -1,0 +1,71 @@
+Payload to 200 km x 28.5 deg: 24,247 kg (Optimization terminated successfully (max scaled violation 3.7e-11))
+Delta-V budget closes to 0.017 m/s
+{
+  "baseline": {
+    "payload_kg": 24246.605563122626,
+    "liftoff_mass_kg": 572246.6055631227,
+    "liftoff_thrust_to_weight": 1.2499855709866636,
+    "max_q_kpa": 29.118567162677465,
+    "max_q_time_s": 74.46580063626723,
+    "max_q_alt_km": 11.005075117287227,
+    "max_q_mach": 1.354242659810046,
+    "max_accel_g": 4.632955392284738,
+    "meco_time_s": 173.91304347826087,
+    "meco_alt_km": 74.87856405173056,
+    "meco_v_rel_ms": 2695.1583569979252,
+    "meco_gamma_deg": 20.484712314827167,
+    "meco_downrange_km": 112.15214797106506,
+    "booster_ballistic_impact_km": 839.7522450990465,
+    "fairing_time_s": 207.91304347826087,
+    "fairing_alt_km": 104.00235582156573,
+    "fairing_q_pa": 1.1158708494520173,
+    "seco_time_s": 517.1987577639752,
+    "seco_alt_km": 199.9999999999944,
+    "seco_v_ms": 7784.261748565257,
+    "seco_gamma_deg": -8.515404163848937e-13,
+    "seco_downrange_km": 1545.6731539094465,
+    "kick_deg": 1.0255845452258932,
+    "lts_a": 0.5785660920577418,
+    "lts_b_per_s": -0.001768471991932938
+  },
+  "delta_v_budget_ms": {
+    "ideal_ms": 9167.662431712419,
+    "gravity_ms": 1614.8601947796892,
+    "drag_ms": 40.431759599113455,
+    "steering_ms": 56.550874148513614,
+    "backpressure_ms": 93.09616718599058,
+    "total_losses_ms": 1804.9389957133071,
+    "v_rel_final_ms": 7362.706033111833,
+    "rotation_credit_ms": 421.55571545342445,
+    "v_inertial_final_ms": 7784.261748565257,
+    "closure_error_ms": 0.017402887278876733,
+    "ideal_rocket_equation_ms": 9167.644941752642
+  },
+  "optimizer": {
+    "message": "Optimization terminated successfully (max scaled violation 3.7e-11)",
+    "iterations": 6
+  },
+  "step_size_check": {
+    "payload_dt_0p5_kg": 24246.605563122626,
+    "payload_dt_0p25_kg": 24246.604083775186,
+    "relative_difference": 6.101256221572148e-08
+  }
+}
+{'altitude_km': 200, 'payload_kg': 24246.605563122626, 'gravity_loss_ms': np.float64(1614.8601947796892)}
+{'altitude_km': 300, 'payload_kg': 22210.306927181973, 'gravity_loss_ms': np.float64(1924.1458696528487)}
+{'altitude_km': 400, 'payload_kg': 19758.473406507183, 'gravity_loss_ms': np.float64(2230.909846873713)}
+{'altitude_km': 500, 'payload_kg': 17032.002015968672, 'gravity_loss_ms': np.float64(2531.6206419856558)}
+{'altitude_km': 600, 'payload_kg': 14167.484105219666, 'gravity_loss_ms': np.float64(2822.1704388792455)}
+{'altitude_km': 800, 'payload_kg': 8482.562937503302, 'gravity_loss_ms': np.float64(3352.50436351752)}
+{'reserve_pct': 0.0, 'reserve_kg': 0.0, 'payload_kg': 24246.605563122626, 'booster_dv_available_ms': 0.0, 'meco_v_rel_ms': np.float64(2695.1583569979252), 'meco_alt_km': np.float64(74.87856405173056), 'meco_downrange_km': np.float64(112.15214797106506), 'booster_ballistic_impact_km': 839.7522450990465}
+{'reserve_pct': 2.5, 'reserve_kg': 10000.0, 'payload_kg': 22268.712761434443, 'booster_dv_available_ms': 682.8638246519051, 'meco_v_rel_ms': np.float64(2539.110325142464), 'meco_alt_km': np.float64(72.32881291742996), 'meco_downrange_km': np.float64(102.19757084037651), 'booster_ballistic_impact_km': 767.1106404546118}
+{'reserve_pct': 5.0, 'reserve_kg': 20000.0, 'payload_kg': 20476.147636768863, 'booster_dv_available_ms': 1251.3334306105323, 'meco_v_rel_ms': np.float64(2388.241478116644), 'meco_alt_km': np.float64(69.64549193936679), 'meco_downrange_km': np.float64(92.73214385779731), 'booster_ballistic_impact_km': 698.274969734019}
+{'reserve_pct': 7.5, 'reserve_kg': 30000.0, 'payload_kg': 18847.8991205837, 'booster_dv_available_ms': 1738.2923718467491, 'meco_v_rel_ms': np.float64(2242.805298151545), 'meco_alt_km': np.float64(66.84430172566324), 'meco_downrange_km': np.float64(83.78068081428037), 'booster_ballistic_impact_km': 633.2145383689043}
+{'reserve_pct': 10.0, 'reserve_kg': 40000.0, 'payload_kg': 17365.136984800203, 'booster_dv_available_ms': 2164.2109759866653, 'meco_v_rel_ms': np.float64(2102.9669600066077), 'meco_alt_km': np.float64(63.942059476392345), 'meco_downrange_km': np.float64(75.35977377919988), 'booster_ballistic_impact_km': 571.8929387982611}
+{'reserve_pct': 12.5, 'reserve_kg': 50000.0, 'payload_kg': 16011.096509130002, 'booster_dv_available_ms': 2542.701529456793, 'meco_v_rel_ms': np.float64(1968.8198147545263), 'meco_alt_km': np.float64(60.956080170297994), 'meco_downrange_km': np.float64(67.47888015216161), 'booster_ballistic_impact_km': 514.2692561866021}
+{'reserve_pct': 15.0, 'reserve_kg': 60000.0, 'payload_kg': 14770.958764516732, 'booster_dv_available_ms': 2883.2762862104614, 'meco_v_rel_ms': np.float64(1840.3946351345053), 'meco_alt_km': np.float64(57.90470186743047), 'meco_downrange_km': np.float64(60.14059602789447), 'booster_ballistic_impact_km': 460.3021459737911}
+{'parameter': 'Stage-2 dry mass', 'trade_factor': -1.000000000079317, 'unit': 'kg payload per kg'}
+{'parameter': 'Stage-1 dry mass', 'trade_factor': -0.17808856889601885, 'unit': 'kg payload per kg'}
+{'parameter': 'Stage-2 vacuum Isp', 'trade_factor': 130.60783327264835, 'unit': 'kg payload per s'}
+{'parameter': 'Stage-1 Isp (vacuum and sea level)', 'trade_factor': 167.8707683833709, 'unit': 'kg payload per s'}
+{'parameter': 'Drag coefficient', 'trade_factor': -59.13157872946249, 'unit': 'kg payload per +10% Cd'}

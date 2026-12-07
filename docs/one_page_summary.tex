@@ -1,0 +1,51 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=12mm,right=12mm,top=12mm,bottom=10mm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{textcomp}
+\usepackage[hidelinks,pdfauthor={Mounapriya Venkatesan Jayasankari},pdftitle={Launch-Vehicle Ascent Trajectory Optimization}]{hyperref}
+
+\definecolor{accent}{HTML}{8B3A3A}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\rsection}[1]{\par\removelastskip\vspace{4pt}{\large\bfseries\color{accent}#1\strut\par}\vspace{-0.83pt}{\color{accent}\hrule height 0.4pt}\vspace{4pt}}
+\setlist[itemize]{label={--},leftmargin=24pt,labelsep=7pt,labelwidth=5pt,itemsep=1.5pt,parsep=0pt,topsep=1pt,partopsep=0pt}
+\newcommand{\DV}{$\Delta V$}
+
+\begin{document}
+
+{\centering
+{\fontsize{17.28}{20}\selectfont\bfseries Launch-Vehicle Ascent Trajectory Optimization}\\[4pt]
+{\color{accent}\bfseries Mounapriya Venkatesan Jayasankari\enspace$|$\enspace November 2026}\\[1pt]
+{\small \href{https://github.com/Mounapriya-Venkatesan/launch-ascent-trajectory-optimizer}{github.com/Mounapriya-Venkatesan/launch-ascent-trajectory-optimizer}}\par}
+
+\rsection{Question}
+How much payload can a two-stage vehicle place in a 200\,km circular orbit at 28.5$^\circ$ (due east from Cape Canaveral's latitude), where does the \DV{} go, and how do booster recovery, target altitude, mass, Isp, and drag move the answer? I built a 3-DOF ascent simulation and optimizer in Python with 15 unit tests. The vehicle is notional (medium-lift, two-stage methalox, 572\,t at liftoff), not any company's design.
+
+\rsection{Model}
+Planar point-mass dynamics on a spherical, rotating Earth $\rightarrow$ U.S.\ Standard Atmosphere 1976 $\rightarrow$ Mach-dependent drag $\rightarrow$ thrust with nozzle back-pressure $\rightarrow$ stage 1: vertical rise, pitch-over kick, zero-angle-of-attack gravity turn $\rightarrow$ stage 2: linear tangent steering ($\tan\theta = a + b\tau$) $\rightarrow$ SciPy SLSQP maximizes payload subject to burnout exactly at the target orbit (altitude, speed, flight-path angle). Fixed-step RK4; halving the step changes payload by $6\times10^{-8}$.
+
+\vspace{5pt}
+\centerline{\includegraphics[width=\linewidth]{../figures/onepager_figures.pdf}}
+\vspace{-2pt}
+{\small Optimized trajectory with key events, and the \DV{} budget from the rocket equation to orbital speed.\par}
+
+\rsection{Findings}
+\begin{itemize}
+\item \textbf{24.2\,t to 200\,km} with a 1.03$^\circ$ kick. Max-Q is 29.1\,kPa at 74\,s (Mach 1.35); stage separation at 174\,s, 74.9\,km, 2,695\,m/s; fairing jettison at 104\,km (1.1\,Pa); insertion at 517\,s, 1,546\,km downrange.
+\item \textbf{The \DV{} budget closes to 0.02\,m/s.} Of 9,168\,m/s ideal, gravity takes 1,615 (1,257 of it in stage 1), back-pressure 93, steering 57, drag 40; Earth's rotation returns 422. I wrote the budget in the Earth-relative frame, where it is an exact identity, so it doubles as a check on the integrator.
+\item \textbf{Booster recovery is the biggest lever.} Holding 5\% of stage-1 propellant for the return costs 15.6\% of payload (24.2\,$\rightarrow$\,20.5\,t) and buys at most 1,251\,m/s of booster \DV; 10\% costs 28.4\%. The return mode (boostback vs.\ downrange landing) sets the operating point.
+\item \textbf{Trade factors:} $-1.00$\,kg payload per kg of stage-2 dry mass (an exact check), $-0.18$ per kg of stage-1 dry mass, $+131$\,kg per second of stage-2 Isp, $+168$ per second of stage-1 Isp, $-59$\,kg per $+10\%$ drag coefficient.
+\item \textbf{Flight safety:} the vacuum instantaneous impact point runs from the pad to 840\,km at stage separation (where an unrecovered booster would fall) and vanishes at 515\,s, when perigee clears the surface. Direct insertion to 600\,km drops payload to 14.2\,t, a case for a parking orbit and restart.
+\end{itemize}
+
+\rsection{Limitations and next steps}
+Planar (no dogleg or J2), no throttling (4.6\,g peak), upper stage to depletion with no reserves, generic drag table, vacuum IIP without debris dispersions. Next: throttle for g and max-Q limits; parking orbit with a second burn; simulate the booster return to price recovery modes; Monte Carlo dispersions on thrust, Isp, mass, and winds.
+
+\vspace{4pt}
+{\footnotesize\color{black!70} \textbf{Sources and methods:} U.S.\ Standard Atmosphere, 1976 (NOAA/NASA/USAF); linear tangent steering, e.g., Bryson \& Ho, \emph{Applied Optimal Control} (1975); Curtis, \emph{Orbital Mechanics for Engineering Students} (Kepler propagation for the impact point); SciPy SLSQP (Kraft, 1988).\par}
+
+\end{document}

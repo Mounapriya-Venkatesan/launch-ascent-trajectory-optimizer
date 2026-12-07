@@ -1,0 +1,6 @@
+parameter,trade_factor,unit
+Stage-2 dry mass,-1.000000000079317,kg payload per kg
+Stage-1 dry mass,-0.17808856889601885,kg payload per kg
+Stage-2 vacuum Isp,130.60783327264835,kg payload per s
+Stage-1 Isp (vacuum and sea level),167.8707683833709,kg payload per s
+Drag coefficient,-59.13157872946249,kg payload per +10% Cd

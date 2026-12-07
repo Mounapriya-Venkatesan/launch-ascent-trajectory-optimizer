@@ -1,0 +1,51 @@
+{
+  "baseline": {
+    "payload_kg": 24246.605563122626,
+    "liftoff_mass_kg": 572246.6055631227,
+    "liftoff_thrust_to_weight": 1.2499855709866636,
+    "max_q_kpa": 29.118567162677465,
+    "max_q_time_s": 74.46580063626723,
+    "max_q_alt_km": 11.005075117287227,
+    "max_q_mach": 1.354242659810046,
+    "max_accel_g": 4.632955392284738,
+    "meco_time_s": 173.91304347826087,
+    "meco_alt_km": 74.87856405173056,
+    "meco_v_rel_ms": 2695.1583569979252,
+    "meco_gamma_deg": 20.484712314827167,
+    "meco_downrange_km": 112.15214797106506,
+    "booster_ballistic_impact_km": 839.7522450990465,
+    "fairing_time_s": 207.91304347826087,
+    "fairing_alt_km": 104.00235582156573,
+    "fairing_q_pa": 1.1158708494520173,
+    "seco_time_s": 517.1987577639752,
+    "seco_alt_km": 199.9999999999944,
+    "seco_v_ms": 7784.261748565257,
+    "seco_gamma_deg": -8.515404163848937e-13,
+    "seco_downrange_km": 1545.6731539094465,
+    "kick_deg": 1.0255845452258932,
+    "lts_a": 0.5785660920577418,
+    "lts_b_per_s": -0.001768471991932938
+  },
+  "delta_v_budget_ms": {
+    "ideal_ms": 9167.662431712419,
+    "gravity_ms": 1614.8601947796892,
+    "drag_ms": 40.431759599113455,
+    "steering_ms": 56.550874148513614,
+    "backpressure_ms": 93.09616718599058,
+    "total_losses_ms": 1804.9389957133071,
+    "v_rel_final_ms": 7362.706033111833,
+    "rotation_credit_ms": 421.55571545342445,
+    "v_inertial_final_ms": 7784.261748565257,
+    "closure_error_ms": 0.017402887278876733,
+    "ideal_rocket_equation_ms": 9167.644941752642
+  },
+  "optimizer": {
+    "message": "Optimization terminated successfully (max scaled violation 3.7e-11)",
+    "iterations": 6
+  },
+  "step_size_check": {
+    "payload_dt_0p5_kg": 24246.605563122626,
+    "payload_dt_0p25_kg": 24246.604083775186,
+    "relative_difference": 6.101256221572148e-08
+  }
+}
